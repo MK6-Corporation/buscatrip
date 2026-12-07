@@ -222,3 +222,9 @@ footer{background:var(--petroleo);color:#bfdcdc;border-top:6px solid var(--laran
 @keyframes entra{from{transform:translateY(24px)}}
 .hero{background:var(--petroleo)}
 @media(max-width:520px){.hero .selo{font-size:.58rem;letter-spacing:.06em;gap:8px;padding:7px 12px}}
+
+/* CTAs verdes com ícone do WhatsApp */
+.cta{background:linear-gradient(90deg,#25d366,#b9f6cf,#128c7e,#25d366);background-size:300% 100%;box-shadow:0 12px 30px rgba(37,211,102,.4)}
+.cta:hover{box-shadow:0 16px 42px rgba(37,211,102,.7)}
+.cta span{display:flex;align-items:center;justify-content:center;gap:.7em;background:#1fa855;color:#fff}
+.cta span::before{content:"";flex:none;width:1.7em;height:1.7em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M8.7 7.1c.3-.3.8-.2 1 .1l1 1.7c.2.3.1.7-.1 1l-.6.6c.5 1.1 1.4 2 2.5 2.5l.6-.6c.3-.2.7-.3 1-.1l1.7 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.6.7-2.4.3a10.4 10.4 0 0 1-4.6-4.6c-.4-.8-.3-1.8.3-2.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2a9.8 9.8 0 0 0-8.4 14.8L2.3 21.7l4.8-1.3A9.8 9.8 0 1 0 12 2.2z' fill='none' stroke='%23000' stroke-width='1.9' stroke-linejoin='round'/%3E%3Cpath d='M8.7 7.1c.3-.3.8-.2 1 .1l1 1.7c.2.3.1.7-.1 1l-.6.6c.5 1.1 1.4 2 2.5 2.5l.6-.6c.3-.2.7-.3 1-.1l1.7 1c.4.2.4.7.1 1l-.8.8c-.6.6-1.6.7-2.4.3a10.4 10.4 0 0 1-4.6-4.6c-.4-.8-.3-1.8.3-2.4z'/%3E%3C/svg%3E") center/contain no-repeat}
