@@ -1,23 +1,18 @@
 (function () {
   var c = window.LP_CONFIG || {};
 
-  // Repassa UTMs e identificadores de anúncio (gclid, fbclid etc.) ao quiz
-  function quizLink() {
-    var u = new URL(c.quizUrl);
-    new URLSearchParams(location.search).forEach(function (v, k) { u.searchParams.set(k, v); });
-    return u.toString();
-  }
-
+  // Repassa UTMs, gclid e fbclid do anúncio ao quiz, sem trocar empresa e destino
   document.querySelectorAll("[data-cta]").forEach(function (a) {
-    if (c.quizUrl) { a.href = quizLink(); a.target = "_blank"; a.rel = "noopener"; }
+    var u = new URL(a.href);
+    new URLSearchParams(location.search).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+    a.href = u.toString();
     a.addEventListener("click", function () {
-      if (!c.quizUrl) return;
       var pos = a.dataset.cta;
       if (window.gtag) {
-        gtag("event", "clique_quiz", { posicao: pos });
+        gtag("event", "clique_cta", { posicao: pos });
         if (c.adsId && c.adsCtaLabel) gtag("event", "conversion", { send_to: c.adsId + "/" + c.adsCtaLabel });
       }
-      if (window.fbq) fbq("trackCustom", "CliqueQuiz", { posicao: pos });
+      if (window.fbq) fbq("trackCustom", "CliqueCTA", { posicao: pos });
     });
   });
 
